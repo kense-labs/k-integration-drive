@@ -1,6 +1,6 @@
 # k-integration-drive
 
-K0595 · 云盘文件接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0595 · 云盘文件接口 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 云盘 files.list 分页列举：校验 pageSize 1..1000、空令牌末页终止判定及 429 配额退避。
 
@@ -11,7 +11,7 @@ K0595 · 云盘文件接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import integration_drive;`：
 
 ```sh
-k add kense-labs/k-integration-drive --version "^0.1.0"
+k add kense-labs/k-integration-drive --version "^0.1.1"
 k lock
 k audit
 ```
