@@ -17,5 +17,11 @@ fn main() {
     // 03: empty folder
     let r0 = integration_drive::list_files(0, 0, 50, 200, 0);
     assert(r0.ok && r0.files == 0 && !r0.has_next_token);
+    // diagnostic coverage
+    assert(integration_drive::drive_diagnostic(0) == "ok");
+    assert(integration_drive::drive_diagnostic(1) == "invalid_drive_page_size_or_offset");
+    assert(integration_drive::drive_diagnostic(2) == "drive_quota_exceeded_429");
+    assert(integration_drive::drive_diagnostic(99) == "unknown_drive_error");
+    assert(integration_drive::drive_diagnostic(-1) == "unknown_drive_error");
     print("E2E OK");
 }
