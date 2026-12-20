@@ -1,0 +1,8 @@
+{
+  "scope": "云盘 files.list 分页列举：校验 pageSize 1..1000、空令牌末页终止判定及 429 配额退避。",
+  "domain": "pageSize 边界 0..1001、当前页偏移与总数、空页/末页与 429 限流组合。",
+  "mutant": [
+    "page_size < 1 || page_size > 1000",
+    "page_size < 1 || page_size > 1001"
+  ]
+}
