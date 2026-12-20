@@ -1,6 +1,6 @@
 namespace integration_drive;
 import std;
-import .internal.core;
+import .internal.integration_drive_core;
 
 struct DriveListResult {
     ok:              bool = false,
@@ -32,7 +32,7 @@ fn list_files(
         let w = if retry_after > 0 { retry_after } else { 1 };
         return DriveListResult { ok: false, rc: 2, retry_after_sec: w, .. };
     }
-    let take = core::min_i64(total_files - offset, page_size);
+    let take = integration_drive_core::min_i64(total_files - offset, page_size);
     let more = offset + take < total_files;
     return DriveListResult {
         ok:              true,
