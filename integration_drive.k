@@ -11,14 +11,14 @@ struct DriveListResult {
     retry_after_sec: i64  = 0,
 }
 
-fn drive_diagnostic(rc: i64) -> const u8[:] {
+inline fn drive_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_drive_page_size_or_offset"; }
     if rc == 2 { return "drive_quota_exceeded_429"; }
     return "unknown_drive_error";
 }
 
-fn list_files(
+inline fn list_files(
     total_files: i64,
     offset:      i64,
     page_size:   i64,
